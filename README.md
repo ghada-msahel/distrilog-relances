@@ -58,6 +58,15 @@ puis ouvrez <http://localhost:8000/>.
   - au clavier, Échap ferme le sous-menu, et les filtres restent appliqués quand on ouvre une commande puis qu'on revient à la liste.
 - **Tri par priorité** : les commandes liées à un client passent en premier, puis les commandes pour le stock. Chaque ligne indique son rang et son niveau (« Critique », « Haute », « Normale »), avec un point et un trait de couleur.
 - Pour chaque commande : le retard en jours, la date de livraison confirmée, les livraisons partielles, le client concerné et la date à laquelle on doit le livrer, l'état de relance, et un bouton pour ouvrir le détail.
+- **Colonnes « Livraison fournisseur » et « Livraison client »** :
+  - « Livraison fournisseur » donne la date confirmée par le fournisseur, et en dessous la nouvelle date annoncée s'il y en a une ;
+  - « Livraison client » donne la date promise au client (la plus proche s'il y a plusieurs clients), ou « — » pour une commande pour le stock ;
+  - ces deux colonnes sont triables : un clic sur l'en-tête trie par date croissante, un deuxième par date décroissante, un troisième revient à l'ordre de priorité ;
+  - une flèche dans l'en-tête indique le sens du tri, qui s'applique à l'intérieur de chaque groupe (liées à un client, pour le stock) ;
+  - les commandes sans date client vont à la fin ;
+  - le même tri se choisit aussi dans le menu « Trier par », juste au-dessus du tableau (Priorité, Fournisseur : date la plus proche ou la plus lointaine, Client : date la plus proche ou la plus lointaine) ; il reste synchronisé avec les en-têtes et fonctionne aussi sur mobile ;
+  - les en-têtes sont des boutons utilisables au clavier, avec l'attribut `aria-sort`, et le tri choisi est annoncé au lecteur d'écran ;
+  - sur mobile, les deux dates s'affichent dans la carte de chaque commande, avec leur libellé.
 - Sur mobile, chaque commande s'affiche sous forme de carte, sans défilement horizontal.
 
 ### 2. Détail d'une commande, avec relance du fournisseur
