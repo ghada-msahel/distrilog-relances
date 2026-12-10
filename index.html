@@ -68,22 +68,6 @@
   .muted{color:var(--muted);font-size:.875rem}
   .strong{font-weight:600;color:var(--ink)}
 
-  /* ---------- Hypothèses ---------- */
-  .hyp-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1);padding:0 20px;margin-bottom:32px}
-  .hyp-box summary{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:600;font-size:.9375rem;color:var(--amber);padding:14px 0;min-height:52px;list-style:none}
-  .hyp-box summary::-webkit-details-marker{display:none}
-  .hyp-box summary::before{content:"i";display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--amber-bg);border:1px solid var(--amber-line);font-weight:700;font-style:italic;font-family:Georgia,serif;flex:none}
-  .hyp-box summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s;flex:none}
-  .hyp-box[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
-  .hyp-box p{margin:0 0 10px;font-size:.9375rem}
-  .hyp-box ol{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
-  .hyp-box li{padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:.9375rem;background:var(--subtle)}
-  .hyp-box li.flash{background:var(--amber-bg);border-color:var(--amber-line)}
-  .hyp-box li b{color:var(--amber)}
-  .hyp-box li .ask{display:inline-block;margin-top:4px;color:var(--grey);font-style:italic}
-  .hyp{display:inline-flex;align-items:center;gap:4px;min-height:24px;font-size:.75rem;font-weight:600;color:var(--amber);background:var(--amber-bg);border:1px dashed #a16207;border-radius:999px;padding:0 9px;margin-left:4px;white-space:nowrap;vertical-align:middle;cursor:pointer;line-height:1.4}
-  button.hyp:hover{background:#fef3c7}
-  span.hyp{cursor:default}
 
   /* ---------- Compteurs (filtres) ---------- */
   .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 14px}
@@ -256,7 +240,7 @@
     .kpi:hover{transform:none}
   }
   @media (forced-colors: active){
-    .pill,.rank,.prio,.kpi,.hyp,.avatar,dl.facts > div{border:1px solid CanvasText}
+    .pill,.rank,.prio,.kpi,.avatar,dl.facts > div{border:1px solid CanvasText}
     tr.lvl-crit > td:first-child,tr.lvl-high > td:first-child{border-left:4px solid CanvasText}
   }
 
@@ -334,41 +318,6 @@
 
 const TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);   // date du jour : toutes les dates fictives en dépendent
 const BUYER = "Camille Roux";
-
-/* ---------- Hypothèses : propositions à valider avec Distrilog (service Achats) ----------
-   Chaque entrée : [titre, proposition, question à valider]. Elles sont affichées dans l'interface. */
-const HYP = {
-  H1: ["Définition du retard",
-    "considérer une commande fournisseur comme en retard dès que la date de livraison confirmée par le fournisseur est dépassée et que tout n'a pas été reçu. Une commande reçue en partie reste donc en retard.",
-    "faut-il prévoir une tolérance de quelques jours avant de parler de retard ?"],
-  H2: ["Commande liée à un client",
-    "considérer qu'une commande fournisseur est « liée à un client » dès qu'au moins un de ses articles a été acheté pour une commande client précise. Sinon, elle est « pour le stock ».",
-    "ce lien entre commande fournisseur et commande client existe-t-il dans vos outils actuels, et sous quelle forme ?"],
-  H3: ["Ordre des commandes liées à un client",
-    "faire passer d'abord la commande dont la livraison promise au client est la plus proche, puis, à date égale, la plus en retard.",
-    "d'autres critères doivent-ils compter (importance du client, montant, pénalités de retard) ?"],
-  H4: ["Ordre des commandes pour le stock",
-    "faire passer d'abord la commande la plus en retard, sans tenir compte du niveau de stock ni du montant.",
-    "le risque de rupture de stock doit-il entrer en compte ?"],
-  H5: ["Mode et contenu de la relance",
-    "relancer par e-mail le contact indiqué dans la fiche fournisseur, ou par téléphone avec un compte rendu saisi par l'acheteuse. Le message type mentionne un client à livrer, sans le nommer, et demande une date de livraison ferme.",
-    "le ton du message type et la mention d'un client en attente vous conviennent-ils ?"],
-  H6: ["Fréquence des relances",
-    "ne fixer aucun délai minimum entre deux relances et ne faire aucune relance automatique : l'acheteuse décide quand relancer.",
-    "souhaitez-vous un rappel, ou une relance automatique, au bout d'un certain délai ?"],
-  H7: ["Calcul des jours",
-    "compter les retards et les délais en jours calendaires (week-ends et jours fériés compris).",
-    "faut-il plutôt compter en jours ouvrés ?"],
-  H8: ["Nouvelle date annoncée par le fournisseur",
-    "enregistrer la date annoncée en réponse à une relance à côté de la date confirmée d'origine, sans la remplacer : le retard reste calculé sur la date d'origine et la commande reste dans la liste jusqu'à réception complète. Seule la dernière date annoncée compte.",
-    "la nouvelle date doit-elle au contraire remplacer la date confirmée (la commande sortirait alors de la liste tant que cette date n'est pas dépassée) ?"],
-  H9: ["Alerte « client livré en retard »",
-    "afficher l'alerte quand la date annoncée par le fournisseur tombe strictement après la date promise au client, sans compter le délai de préparation et de transport vers le client. Une arrivée chez Distrilog le jour même ne déclenche donc pas d'alerte.",
-    "quel délai faut-il prévoir entre la réception chez Distrilog et la livraison au client ?"],
-  H10: ["Niveau de priorité (trait et point de couleur)",
-    "« Critique » (rouge) pour une commande liée à un client dont la date de livraison promise est dépassée, ou dont la nouvelle date annoncée tombe après cette date (voir H9) ; « Haute » (orange) pour les autres commandes liées à un client ; « Normale » (gris) pour les commandes pour le stock.",
-    "ces trois niveaux et leur définition vous conviennent-ils ?"],
-};
 
 /* ---------- Données fictives ----------
    Entreprises, personnes et adresses inventées (domaines .example).
@@ -467,7 +416,7 @@ const ORDERS = [
     clients:[], reminders:[ {date:j(-20), how:"E-mail", note:""},
                             {date:j(-12), how:"Téléphone", note:"Solde promis « sous quinze jours »."} ] },
 
-  /* ===== Pas en retard : doivent être exclues de la liste (contrôle de H1) ===== */
+  /* ===== Pas en retard : doivent être exclues de la liste ===== */
   // Date confirmée encore à venir (même liée à un client)
   { id:"CF-1210", sup:"fer", ordered:j(-9), confirmed:j(8), amount:1450,
     lines:[ {ref:"FER-MEUL125", label:"Meuleuse 125 mm", qty:10, got:0} ],
@@ -500,8 +449,6 @@ const ICONS = {
   stock:  svg('<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>'),
   never:  svg('<path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>'),
 };
-/* Étiquette d'hypothèse : un vrai bouton, utilisable au clavier, dont le nom commence par le texte visible */
-const tag = id => `<button type="button" class="hyp" data-hyp="${id}" aria-label="Hypothèse ${id} : ${esc(HYP[id][0])}, proposition à valider">Hypothèse ${id}</button>`;
 
 /* Annonce pour les lecteurs d'écran (zone de statut permanente) */
 const statusEl = document.getElementById("status");
@@ -512,11 +459,11 @@ function announce(text){
   statusTimer = setTimeout(() => statusEl.textContent = text, 60);
 }
 
-const lateDays  = o => diff(d(o.confirmed), TODAY);                                  // H7
+const lateDays  = o => diff(d(o.confirmed), TODAY);
 const leftQty   = o => o.lines.reduce((s, l) => s + l.qty - l.got, 0);
-const isLate    = o => lateDays(o) > 0 && leftQty(o) > 0;                           // H1
+const isLate    = o => lateDays(o) > 0 && leftQty(o) > 0;
 const isPartial = o => leftQty(o) > 0 && o.lines.some(l => l.got > 0);
-const forClient = o => o.clients.length > 0;                                        // H2
+const forClient = o => o.clients.length > 0;
 const clientDue = o => o.clients.map(c => c.due).sort()[0];
 const lastRem   = o => o.reminders[o.reminders.length - 1];
 function dueText(iso){
@@ -527,26 +474,16 @@ function dueText(iso){
   return "dans " + n + " jours";
 }
 
-/* Priorité : liées à un client d'abord (demande), puis H3 / H4 */
+/* Priorité : liées à un client d'abord, puis date client la plus proche ou retard le plus long */
 function priority(a, b){
   if (forClient(a) !== forClient(b)) return forClient(a) ? -1 : 1;
   if (forClient(a) && clientDue(a) !== clientDue(b)) return clientDue(a) < clientDue(b) ? -1 : 1;
   return lateDays(b) - lateDays(a);
 }
 const lateSorted = () => ORDERS.filter(isLate).sort(priority);
-/* Niveau de priorité affiché (H10) : écrit en toutes lettres, pas seulement en couleur */
+/* Niveau de priorité affiché : écrit en toutes lettres, pas seulement en couleur */
 const level = o => !forClient(o) ? "norm" : (clientDue(o) < todayIso() || clientsAtRisk(o, announced(o)).length) ? "crit" : "high";
 const LEVEL_TXT = { crit:"Critique", high:"Haute", norm:"Normale" };
-
-/* ---------- Encadré des hypothèses ---------- */
-function hypBox(){
-  return `<details class="hyp-box" id="hypBox">
-    <summary>Prototype : ${Object.keys(HYP).length} hypothèses à valider avec Distrilog (service Achats)</summary>
-    <p>Données fictives, aucun e-mail réellement envoyé. Les règles ci-dessous sont des propositions : aucune n'a encore été validée. Chacune est signalée à l'écran par une étiquette <span class="hyp">Hypothèse</span> : cliquez dessus pour la lire.</p>
-    <ol>${Object.entries(HYP).map(([id,[t,prop,ask]]) => `<li id="hyp-${id}" tabindex="-1"><b>${id} – ${esc(t)}</b><br>
-      <span>Proposition : ${esc(prop)}</span><br><span class="ask">À valider : ${esc(ask)}</span></li>`).join("")}</ol>
-  </details>`;
-}
 
 /* ---------- Écran 1 : liste ---------- */
 /* f : valeurs cochées dans chaque sous-menu de filtre ; open : sous-menu ouvert */
@@ -554,8 +491,7 @@ const view = { filter:"all", q:"", f:{ sup:[], prio:[], late:[], cli:[], rec:[],
 let searchTimer;
 
 /* Filtres du tableau (sous-menus). Dans un même sous-menu, les choix s'additionnent (OU) ;
-   d'un sous-menu à l'autre, ils se combinent (ET). Les tranches de retard et de date client
-   ne servent qu'à trier la lecture : ce ne sont pas des règles métier. */
+   d'un sous-menu à l'autre, ils se combinent (ET). */
 const FILTERS = [
   { key:"sup", label:"Fournisseur",
     options: all => [...new Set(all.map(o => o.sup))].sort((a, b) => SUPPLIERS[a].name.localeCompare(SUPPLIERS[b].name, "fr"))
@@ -685,15 +621,15 @@ function renderList(){
   };
 
   const groups = [
-    { rows: shown.filter(forClient), title: "Liées à une commande client · livraison client la plus proche d'abord " + tag("H3") },
-    { rows: shown.filter(o => !forClient(o)), title: "Pour le stock · la plus en retard d'abord " + tag("H4") },
+    { rows: shown.filter(forClient), title: "Liées à une commande client · livraison client la plus proche d'abord" },
+    { rows: shown.filter(o => !forClient(o)), title: "Pour le stock · la plus en retard d'abord" },
   ].filter(g => g.rows.length);
 
   const labels = {all:"toutes les commandes en retard", client:"les commandes liées à un client", stock:"les commandes pour le stock", never:"les commandes jamais relancées"};
 
-  app.innerHTML = `${hypBox()}
+  app.innerHTML = `
     <h1 tabindex="-1">Commandes fournisseurs en retard</h1>
-    <p class="lead">Situation au ${frLong(todayIso())}. En retard = date de livraison confirmée par le fournisseur dépassée et marchandise pas entièrement reçue. ${tag("H1")}${tag("H7")}</p>
+    <p class="lead">Situation au ${frLong(todayIso())}. En retard = date de livraison confirmée par le fournisseur dépassée et marchandise pas entièrement reçue.</p>
 
     <div class="kpis" role="group" aria-label="Compteurs : cliquer pour filtrer la liste">
       ${kpi("all","blue","Commandes en retard")}
@@ -706,7 +642,7 @@ function renderList(){
     <section class="panel" aria-labelledby="listTitle">
       <div class="panel-top">
         <div><h2 id="listTitle">Par ordre de priorité</h2>
-          <p class="muted" style="margin:0">Les commandes liées à un client passent en premier ${tag("H2")}${tag("H10")}</p></div>
+          <p class="muted" style="margin:0">Les commandes liées à un client passent en premier</p></div>
         <div class="search-field">
           <label for="q">Rechercher une commande</label>
           <input class="search" id="q" type="search" placeholder="N°, fournisseur, client…" value="${esc(view.q)}" autocomplete="off">
@@ -773,7 +709,7 @@ function renderList(){
 /* ---------- Écran 2 : détail, relance et réponse du fournisseur ---------- */
 let seq = 0;   // ordre de saisie, pour trier l'historique d'une même journée
 
-/* Commandes clients livrées trop tard si le fournisseur livre à la date annoncée (H9) */
+/* Commandes clients livrées trop tard si le fournisseur livre à la date annoncée */
 function clientsAtRisk(o, iso){
   if (!iso) return [];
   return o.clients.filter(c => iso > c.due).map(c => ({ ...c, gap: diff(d(c.due), d(iso)) }));
@@ -788,7 +724,7 @@ function riskHtml(o, iso, strong, live){
     <strong class="title">${icon("⚠")}${risk.length > 1 ? "Des clients seront livrés en retard" : "Un client sera livré en retard"}.</strong>
     ${strong ? "Le fournisseur annonce" : "Avec"} une livraison le <strong>${fr(iso)}</strong>, après la date promise à :
     <ul>${risk.map(c => `<li><strong>${esc(c.name)}</strong> (${c.id}) : livraison promise le ${fr(c.due)}, soit <strong>${jours(c.gap)} trop tard</strong></li>`).join("")}</ul>
-    ${tag("H9")}
+   
   </div>`;
 }
 
@@ -827,7 +763,7 @@ function renderDetail(id, flash){
     ...(o.responses || []).map(r => ({ ...r, kind: "reponse" })),
   ].sort((a, b) => a.date === b.date ? (a.seq || 0) - (b.seq || 0) : a.date < b.date ? -1 : 1).reverse();
 
-  app.innerHTML = `${hypBox()}
+  app.innerHTML = `
     <a class="back" href="#/"><span aria-hidden="true">←</span> Retour à la liste des retards</a>
     <h1 tabindex="-1">Commande ${o.id}</h1>
     <p class="muted" style="margin:0">${esc(s.name)} · commandée le ${fr(o.ordered)}</p>
@@ -842,15 +778,15 @@ function renderDetail(id, flash){
 
     ${riskHtml(o, ann, true, false)}
     ${cl && !clientsAtRisk(o, ann).length ? `<div class="alert"><strong>${o.clients.length > 1 ? "Des clients attendent" : "Un client attend"} cette marchandise.</strong>
-      Livraison promise au client le <strong>${fr(clientDue(o))}</strong> (${dueText(clientDue(o))}). ${tag("H2")}</div>` : ""}
+      Livraison promise au client le <strong>${fr(clientDue(o))}</strong> (${dueText(clientDue(o))}).</div>` : ""}
 
     <div class="cols">
       <div>
         <section class="card" aria-labelledby="t-info"><h2 id="t-info">Informations</h2>
           <dl class="facts">
             <div><dt>Fournisseur</dt><dd>${esc(s.name)}</dd></div>
-            <div><dt>Livraison confirmée</dt><dd>${fr(o.confirmed)} ${isLate(o) ? `<span class="late">(+${jours(lateDays(o))})</span>` : ""} ${tag("H7")}</dd></div>
-            ${ann ? `<div><dt>Nouvelle date annoncée</dt><dd>${fr(ann)} <span class="muted">(${dueText(ann)})</span> ${tag("H8")}</dd></div>` : ""}
+            <div><dt>Livraison confirmée</dt><dd>${fr(o.confirmed)} ${isLate(o) ? `<span class="late">(+${jours(lateDays(o))})</span>` : ""}</dd></div>
+            ${ann ? `<div><dt>Nouvelle date annoncée</dt><dd>${fr(ann)} <span class="muted">(${dueText(ann)})</span></dd></div>` : ""}
             <div><dt>Montant HT</dt><dd>${euros(o.amount)}</dd></div>
             <div><dt>Relances</dt><dd>${o.reminders.length || "Aucune"}</dd></div>
           </dl>
@@ -872,7 +808,7 @@ function renderDetail(id, flash){
             <tbody>${o.clients.map(c => `<tr><td>${c.id}</td><td>${esc(c.name)}</td>
               <td><strong>${fr(c.due)}</strong><br><span class="muted">${dueText(c.due)}</span>
               ${ann && ann > c.due ? `<br><span class="pill red">${icon("⚠")}Sera livré en retard</span>` : ""}</td></tr>`).join("")}</tbody></table></div>`
-          : `<p class="muted" style="margin:0">Aucune : commande de réapprovisionnement du stock. ${tag("H2")}</p>`}
+          : `<p class="muted" style="margin:0">Aucune : commande de réapprovisionnement du stock.</p>`}
         </section>
 
         <section class="card" aria-labelledby="t-hist"><h2 id="t-hist">Historique</h2>
@@ -886,7 +822,7 @@ function renderDetail(id, flash){
       </div>
 
       <div>
-        <section class="card" id="relance" aria-labelledby="t-rel"><h2 id="t-rel">Relancer le fournisseur ${tag("H5")}</h2>
+        <section class="card" id="relance" aria-labelledby="t-rel"><h2 id="t-rel">Relancer le fournisseur</h2>
           <fieldset class="seg-wrap">
             <legend class="legend">Moyen de relance</legend>
             <div class="seg">
@@ -904,7 +840,7 @@ function renderDetail(id, flash){
               <button class="btn" type="submit">Envoyer l'e-mail</button>
               <button class="btn ghost" type="button" id="reset">Rétablir le message type</button>
             </div>
-            <p class="hint">Envoi simulé : aucun e-mail ne part, la relance est ajoutée à l'historique. ${tag("H6")}</p>
+            <p class="hint">Envoi simulé : aucun e-mail ne part, la relance est ajoutée à l'historique.</p>
           </form>
 
           <form id="fTel" novalidate hidden aria-label="Relance par téléphone">
@@ -912,11 +848,11 @@ function renderDetail(id, flash){
             <div class="field"><label for="cr">Compte rendu de l'appel ${req}</label>
               <textarea id="cr" class="short" required aria-required="true" placeholder="Ex. : rupture chez leur fabricant, le solde partira la semaine prochaine, date ferme à confirmer par e-mail."></textarea></div>
             <div class="actions"><button class="btn" type="submit">Enregistrer l'appel</button></div>
-            <p class="hint">Si le fournisseur vous a donné une nouvelle date, saisissez-la aussi dans « Réponse du fournisseur » ci-dessous. ${tag("H6")}</p>
+            <p class="hint">Si le fournisseur vous a donné une nouvelle date, saisissez-la aussi dans « Réponse du fournisseur » ci-dessous.</p>
           </form>
         </section>
 
-        <section class="card" id="reponse" aria-labelledby="t-rep"><h2 id="t-rep">Réponse du fournisseur ${tag("H8")}</h2>
+        <section class="card" id="reponse" aria-labelledby="t-rep"><h2 id="t-rep">Réponse du fournisseur</h2>
           ${ann ? `<p style="margin-top:0">Dernière date annoncée : <strong>${fr(ann)}</strong>. Saisissez-en une nouvelle si elle change.</p>` : ""}
           <form id="fRep" novalidate aria-labelledby="t-rep">
             <div class="field"><label for="newDate">Nouvelle date de livraison annoncée ${req}</label>
@@ -969,7 +905,7 @@ function renderDetail(id, flash){
     if (!v || v === ann){ preview.innerHTML = ""; return; }   // date déjà enregistrée : l'alerte est en haut
     preview.innerHTML = clientsAtRisk(o, v).length
       ? riskHtml(o, v, false, true)
-      : (cl ? `<div class="fine" role="status">${icon("✓")}Avec cette date, les clients concernés peuvent être livrés à temps. ${tag("H9")}</div>` : "");
+      : (cl ? `<div class="fine" role="status">${icon("✓")}Avec cette date, les clients concernés peuvent être livrés à temps.</div>` : "");
   };
   dateIn.addEventListener("change", showPreview);
   dateIn.addEventListener("input", showPreview);
@@ -1017,19 +953,6 @@ function alertField(el, text){
     base.length ? el.setAttribute("aria-describedby", base.join(" ")) : el.removeAttribute("aria-describedby");
   }, { once: true });
 }
-
-/* ---------- Étiquettes d'hypothèse : ouvrent la règle et y placent le focus ---------- */
-document.addEventListener("click", e => {
-  const t = e.target.closest("button.hyp[data-hyp]");
-  if (!t) return;
-  e.preventDefault();
-  document.getElementById("hypBox").open = true;
-  const li = document.getElementById("hyp-" + t.dataset.hyp);
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  li.focus({ preventScroll: true });
-  li.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-  li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 2000);
-});
 
 /* ---------- Navigation ---------- */
 const app = document.getElementById("app");
