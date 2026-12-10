@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Commandes fournisseurs en retard – Distrilog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* =========================================================
+     Design moderne, simple et clair — accessibilité WCAG 2.2 AA / RGAA :
+     contrastes ≥ 4,5:1 (texte) et ≥ 3:1 (bordures utiles), focus toujours
+     visible, cibles ≥ 24 px (44 px pour les boutons), l'information n'est
+     jamais portée par la couleur seule, tailles en rem.
+     ========================================================= */
+  :root{
+    --bg:#f5f7fb; --surface:#fff; --subtle:#f8fafc; --ink:#0f172a; --text:#1e293b; --muted:#475569;
+    --line:#e5e9f0; --line-2:#d5dbe5; --line-strong:#94a3b8;
+    --navy:#0b1f3a; --blue:#1d4ed8; --blue-d:#1e40af; --blue-bg:#eef3ff; --blue-line:#c7d6fe; --focus:#1d4ed8;
+    --red:#b91c1c; --red-bg:#fef2f2; --red-line:#fecaca;
+    --orange:#c2410c; --orange-bg:#fff7ed; --orange-line:#fed7aa;
+    --green:#15803d; --green-d:#166534; --green-bg:#f0fdf4; --green-line:#bbf7d0;
+    --amber:#854d0e; --amber-bg:#fefce8; --amber-line:#ecd77d;
+    --grey:#334155; --grey-bg:#f1f5f9;
+    --r-lg:16px; --r:12px; --r-sm:10px;
+    --sh-1:0 1px 2px rgba(15,23,42,.04), 0 1px 3px rgba(15,23,42,.05);
+    --sh-2:0 1px 2px rgba(15,23,42,.05), 0 8px 24px -6px rgba(15,23,42,.10);
+    --font:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{font-size:100%;-webkit-text-size-adjust:100%;scroll-padding-top:88px}  /* le bandeau fixe ne masque jamais l'élément qui a le focus */
+  body{margin:0;font-family:var(--font);font-size:1rem;line-height:1.6;color:var(--text);
+    background:radial-gradient(1200px 380px at 50% -120px, #e3ebfb 0%, rgba(227,235,251,0) 70%) no-repeat, var(--bg);
+    -webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01";overflow-wrap:break-word}
+  button,input,textarea,select{font:inherit;color:inherit}
+  a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover{color:var(--blue-d)}
+  [hidden]{display:none !important}
+  .sr-only{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  svg{flex:none}
+
+  /* Focus clavier : anneau épais, visible sur tous les fonds */
+  :focus{outline:none}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+  header :focus-visible{outline-color:#fff}
+
+  .skip{position:absolute;left:12px;top:-100px;z-index:50;background:#fff;color:var(--ink);font-weight:600;padding:10px 16px;border-radius:var(--r-sm);box-shadow:var(--sh-2)}
+  .skip:focus{top:12px}
+
+  /* ---------- En-tête ---------- */
+  header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.06), 0 6px 20px -10px rgba(11,31,58,.6)}
+  .bar{max-width:1200px;margin:0 auto;padding:0 28px;min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
+  .logo{font-weight:700;font-size:1.0625rem;color:#fff;text-decoration:none;letter-spacing:-.01em}
+  .logo:hover{color:#fff;text-decoration:underline}
+  .logo span{font-weight:400;color:#cbd5e1}
+  .who{display:flex;align-items:center;gap:8px;font-size:.875rem;color:#e2e8f0;margin:0}
+  .who time{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+  .fake{background:var(--amber-bg);color:var(--amber);border-bottom:1px solid var(--amber-line);text-align:center;font-size:.8125rem;padding:7px 16px;margin:0}
+
+  main{display:block;max-width:1200px;margin:0 auto;padding:36px 28px 72px}
+  h1,h2{color:var(--ink)}
+  h1{font-size:2rem;font-weight:700;line-height:1.2;letter-spacing:-.025em;margin:0 0 8px}
+  h2{font-size:1.0625rem;font-weight:600;line-height:1.35;letter-spacing:-.01em;margin:0 0 18px}
+  h1:focus-visible{outline-offset:6px}
+  .lead{color:var(--muted);margin:0 0 32px;max-width:72ch}
+  .muted{color:var(--muted);font-size:.875rem}
+  .strong{font-weight:600;color:var(--ink)}
+
+  /* ---------- Hypothèses ---------- */
+  .hyp-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1);padding:0 20px;margin-bottom:32px}
+  .hyp-box summary{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:600;font-size:.9375rem;color:var(--amber);padding:14px 0;min-height:52px;list-style:none}
+  .hyp-box summary::-webkit-details-marker{display:none}
+  .hyp-box summary::before{content:"i";display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--amber-bg);border:1px solid var(--amber-line);font-weight:700;font-style:italic;font-family:Georgia,serif;flex:none}
+  .hyp-box summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s;flex:none}
+  .hyp-box[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+  .hyp-box p{margin:0 0 10px;font-size:.9375rem}
+  .hyp-box ol{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+  .hyp-box li{padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:.9375rem;background:var(--subtle)}
+  .hyp-box li.flash{background:var(--amber-bg);border-color:var(--amber-line)}
+  .hyp-box li b{color:var(--amber)}
+  .hyp-box li .ask{display:inline-block;margin-top:4px;color:var(--grey);font-style:italic}
+  .hyp{display:inline-flex;align-items:center;gap:4px;min-height:24px;font-size:.75rem;font-weight:600;color:var(--amber);background:var(--amber-bg);border:1px dashed #a16207;border-radius:999px;padding:0 9px;margin-left:4px;white-space:nowrap;vertical-align:middle;cursor:pointer;line-height:1.4}
+  button.hyp:hover{background:#fef3c7}
+  span.hyp{cursor:default}
+
+  /* ---------- Compteurs (filtres) ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 14px}
+  .kpi{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ic num" "ic lbl" "ic on";column-gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;text-align:left;cursor:pointer;min-height:44px;box-shadow:var(--sh-1);transition:box-shadow .2s, border-color .2s, transform .2s}
+  .kpi:hover{box-shadow:var(--sh-2);border-color:var(--line-2);transform:translateY(-1px)}
+  .kpi[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue), var(--sh-2);background:linear-gradient(180deg,#fff, var(--blue-bg))}
+  .kpi-ic{grid-area:ic;align-self:start;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--grey-bg);color:var(--grey)}
+  .kpi.red .kpi-ic{background:var(--red-bg);color:var(--red)}
+  .kpi.amber .kpi-ic{background:var(--amber-bg);color:var(--amber)}
+  .kpi.blue .kpi-ic{background:var(--blue-bg);color:var(--blue)}
+  .kpi b{grid-area:num;display:block;font-size:2rem;font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .kpi .lbl{grid-area:lbl;display:block;color:var(--muted);font-size:.875rem;font-weight:500;line-height:1.35;margin-top:2px}
+  .kpi .on{grid-area:on;display:none;margin-top:8px;font-size:.75rem;font-weight:600;color:var(--blue-d)}
+  .kpi[aria-pressed="true"] .on{display:inline-flex;align-items:center}
+  .kpi.red b{color:var(--red)} .kpi.amber b{color:var(--amber)}
+  .kpi-help{font-size:.8125rem;color:var(--muted);margin:0 0 32px}
+
+  /* ---------- Cartes et tableaux ---------- */
+  .panel,.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+  .panel{overflow:hidden}
+  .card{padding:24px;margin-bottom:20px;min-width:0}
+  .card h2{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .panel-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:22px 24px}
+  .panel-top h2{margin:0 0 4px;font-size:1.125rem}
+  .search-field label{display:block;font-size:.8125rem;font-weight:600;color:var(--ink);margin-bottom:6px}
+  .table-wrap{position:relative;overflow-x:auto;max-width:100%}
+  table{width:100%;border-collapse:separate;border-spacing:0}
+  caption{text-align:left}
+  .list{min-width:920px}
+  th,td{text-align:left;vertical-align:top;padding:18px 16px}
+  td{border-top:1px solid var(--line)}
+  thead th{font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--subtle);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:11px;padding-bottom:11px;white-space:nowrap}
+  tbody th.group{font-size:.8125rem;font-weight:600;color:var(--grey);background:#fbfcfe;padding:12px 16px 12px 24px;border-top:1px solid var(--line)}
+  .list th:first-child,.list td:first-child{padding-left:24px}
+  .list th:last-child,.list td:last-child{padding-right:24px;text-align:right}
+  .list td,.card td{overflow-wrap:normal}
+  .list th.group{text-align:left !important}
+  .list td:nth-child(3){white-space:nowrap}
+  .list .pill{white-space:nowrap}
+  .card th,.card td{padding:12px}
+  .card thead th{border-top:none;background:transparent;padding-top:0}
+  .card tbody th{font-weight:400;border-top:1px solid var(--line)}
+  tr.row{cursor:pointer;transition:background .15s}
+  tr.row:hover{background:#f8fafd}
+  tr.lvl-crit > td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+  tr.lvl-high > td:first-child{box-shadow:inset 4px 0 0 var(--orange)}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .late{font-weight:700;color:var(--red);white-space:nowrap}
+  .ord{display:flex;align-items:center;gap:12px}
+  .avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--grey-bg);border:1px solid var(--line);color:var(--grey);font-weight:700;font-size:.8125rem;letter-spacing:.02em;flex:none}
+  .ord .strong{font-size:.9688rem}
+
+  /* ---------- Étiquettes (point + texte) ---------- */
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid transparent;line-height:1.55;margin:2px 0}
+  .pill:not(:has(.icon))::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+  .pill .icon{margin:0}
+  .pill.red{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+  .pill.grey{background:var(--grey-bg);color:var(--grey);border-color:var(--line-2)}
+  .pill.green{background:var(--green-bg);color:var(--green-d);border-color:var(--green-line)}
+  .pill.amber{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+  .pill.blue{background:var(--blue-bg);color:var(--blue-d);border-color:var(--blue-line)}
+  .rank,.prio{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:.8125rem;padding:3px 11px 3px 9px;border-radius:999px;border:1px solid var(--line-2);background:var(--grey-bg);color:var(--grey);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .rank::before,.prio::before{content:"";width:8px;height:8px;border-radius:50%;background:#64748b;box-shadow:0 0 0 3px rgba(100,116,139,.18);flex:none}
+  .rank b{font-weight:700}
+  .lvl-crit .rank,.prio.lvl-crit{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+  .lvl-crit .rank::before,.prio.lvl-crit::before{background:var(--red);box-shadow:0 0 0 3px rgba(185,28,28,.16)}
+  .lvl-high .rank,.prio.lvl-high{background:var(--orange-bg);color:var(--orange);border-color:var(--orange-line)}
+  .lvl-high .rank::before,.prio.lvl-high::before{background:var(--orange);box-shadow:0 0 0 3px rgba(194,65,12,.16)}
+
+  /* ---------- Boutons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid var(--blue);background:var(--blue);color:#fff;font-weight:600;font-size:.9375rem;padding:10px 18px;border-radius:var(--r-sm);cursor:pointer;text-decoration:none;white-space:nowrap;box-shadow:0 1px 2px rgba(15,23,42,.08), inset 0 1px 0 rgba(255,255,255,.12);transition:background .15s, box-shadow .15s, transform .05s}
+  .btn:hover{background:var(--blue-d);border-color:var(--blue-d);color:#fff}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:#fff;color:var(--ink);border-color:var(--line-2);box-shadow:0 1px 2px rgba(15,23,42,.05)}
+  .btn.ghost:hover{background:var(--subtle);border-color:var(--line-strong);color:var(--ink)}
+  .btn.sm{min-height:40px;padding:8px 14px;font-size:.875rem}
+  .btn.sm::after{content:"";width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-left:2px}
+  .empty{padding:48px;text-align:center;color:var(--muted)}
+
+  /* ---------- Formulaires ---------- */
+  .search,.field input,.field textarea,.field select{width:100%;min-height:44px;padding:10px 14px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.04);transition:border-color .15s, box-shadow .15s}
+  .search{width:320px;max-width:100%;padding-left:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 13px center}
+  .search:hover,.field input:hover,.field textarea:hover,.field select:hover{border-color:var(--line-strong)}
+  .search:focus-visible,.field input:focus-visible,.field textarea:focus-visible,.field select:focus-visible{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.22)}
+  ::placeholder{color:#64748b;opacity:1}
+  .field{margin-bottom:18px}
+  .field label,.legend{display:block;font-weight:600;font-size:.875rem;color:var(--ink);margin-bottom:6px}
+  .req{font-weight:400;color:var(--muted);font-size:.8125rem}
+  .field textarea{min-height:280px;resize:vertical;line-height:1.6;background:var(--subtle)}
+  .field textarea:focus-visible{background:#fff}
+  .field textarea.short{min-height:140px}
+  .field select{appearance:none;-webkit-appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23334155' stroke-width='2.4' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
+  .field .narrow{max-width:260px}
+  [aria-invalid="true"]{border-color:var(--red) !important;box-shadow:0 0 0 3px rgba(185,28,28,.15) !important}
+  .error{display:flex;gap:6px;color:var(--red);font-size:.875rem;font-weight:600;margin:6px 0 0}
+  .hint{font-size:.8125rem;color:var(--muted);margin:6px 0 0}
+  .actions{display:flex;gap:10px;flex-wrap:wrap}
+  fieldset.seg-wrap{border:0;margin:0 0 22px;padding:0}
+  .seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;gap:4px;background:var(--grey-bg);border:1px solid var(--line);border-radius:12px}
+  .seg label{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 18px;border-radius:9px;cursor:pointer;font-weight:600;font-size:.9375rem;color:var(--grey);transition:background .15s, color .15s, box-shadow .15s}
+  .seg label:hover{color:var(--ink)}
+  .seg input{position:absolute;opacity:0;width:1px;height:1px}
+  .seg label:has(input:checked){background:#fff;color:var(--blue-d);box-shadow:0 1px 3px rgba(15,23,42,.12), 0 0 0 1px var(--line-2)}
+  .seg label:has(input:checked)::before{content:"✓"}
+  .seg label:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:1px}
+
+  /* ---------- Détail ---------- */
+  .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:6px;font-weight:600;font-size:.9375rem;text-decoration:none}
+  .back:hover{text-decoration:underline}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 28px;padding:0;list-style:none}
+  .alert,.danger,.ok{display:block;border-radius:var(--r);padding:16px 20px 16px 20px;margin-bottom:20px;color:var(--ink);box-shadow:var(--sh-1)}
+  .alert{background:#fff;border:1px solid var(--red-line);border-left:4px solid var(--red)}
+  .danger{background:var(--red-bg);border:1px solid var(--red-line);border-left:4px solid var(--red)}
+  .danger .title{color:var(--red);font-weight:700;font-size:1.0625rem;display:block;margin-bottom:4px}
+  .danger ul{margin:8px 0 10px;padding-left:20px}
+  .fine{background:var(--green-bg);border:1px solid var(--green-line);color:var(--green-d);border-radius:var(--r-sm);padding:10px 14px;margin-bottom:16px;font-size:.9375rem}
+  .ok{background:var(--green-bg);color:var(--green-d);border:1px solid var(--green-line);border-left:4px solid var(--green);font-weight:600}
+  .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+  /* Informations en tuiles */
+  dl.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+  dl.facts > div{background:var(--subtle);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;min-width:0}
+  dl.facts dt{color:var(--muted);font-size:.8125rem;font-weight:500;margin-bottom:2px}
+  dl.facts dd{margin:0;font-weight:600;color:var(--ink);font-size:1rem}
+  .history{list-style:none;margin:0;padding:0}
+  .history li{position:relative;padding:2px 0 18px 30px}
+  .history li::after{content:"";position:absolute;left:8px;top:22px;bottom:0;width:2px;background:var(--line)}
+  .history li:last-child::after{display:none}
+  .history li:last-child{padding-bottom:0}
+  .history li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+  .history li.reponse::before{border-color:var(--green)}
+  .icon{display:inline-block;margin-right:6px}
+
+  /* ---------- Filtres du tableau (sous-menus) ---------- */
+  .panel{overflow:visible}
+  .table-wrap{border-radius:0 0 var(--r-lg) var(--r-lg)}
+  .fbar{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:6px;border-top:1px solid var(--line);margin-top:4px;padding-top:16px}
+  .fbar-label{font-size:.8125rem;font-weight:600;color:var(--muted);margin-right:2px}
+  .fwrap{position:relative}
+  .fbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px 6px 14px;border:1px solid var(--line-2);border-radius:999px;background:#fff;font-weight:500;font-size:.875rem;color:var(--ink);cursor:pointer;transition:border-color .15s, background .15s, box-shadow .15s}
+  .fbtn:hover{border-color:var(--line-strong);background:var(--subtle)}
+  .fbtn.on{border-color:var(--blue);background:var(--blue-bg);color:var(--blue-d);font-weight:600}
+  .fbtn[aria-expanded="true"]{border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+  .chev{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+  .fbtn[aria-expanded="true"] .chev{transform:rotate(-135deg) translate(-1px,-1px)}
+  .fcount{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--blue);color:#fff;font-size:.75rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .fpop{position:absolute;top:calc(100% + 8px);left:0;z-index:30;width:max-content;min-width:250px;max-width:330px;background:#fff;border:1px solid var(--line-2);border-radius:var(--r);box-shadow:0 16px 40px -12px rgba(15,23,42,.28), 0 2px 6px rgba(15,23,42,.06);padding:8px}
+  .fpop fieldset{border:0;margin:0;padding:0;max-height:320px;overflow:auto}
+  .fpop-title{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 10px 4px}
+  .fopt{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:.9375rem;color:var(--ink)}
+  .fopt:hover{background:var(--subtle)}
+  .fopt input{width:18px;height:18px;margin:0;accent-color:var(--blue);flex:none;cursor:pointer}
+  .fopt:has(input:checked){background:var(--blue-bg);font-weight:600}
+  .fopt .fn{margin-left:auto;padding-left:14px;color:var(--muted);font-size:.8125rem;font-weight:500;font-variant-numeric:tabular-nums}
+  .fpop-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);margin-top:6px;padding:8px 2px 0}
+  .link{background:none;border:0;color:var(--blue);font-weight:600;font-size:.875rem;cursor:pointer;min-height:36px;padding:6px 8px;text-decoration:underline;text-underline-offset:3px}
+  .link:hover{color:var(--blue-d)}
+  .link:disabled{color:#64748b;text-decoration:none;cursor:default}
+  .btn.xs{min-height:36px;padding:6px 14px;font-size:.875rem}
+  .chips-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:0 24px 18px}
+  .fresult{margin:0;font-size:.875rem;font-weight:600;color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+  .chip{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 6px 4px 12px;border-radius:999px;background:var(--blue-bg);border:1px solid var(--blue-line);color:var(--blue-d);font-size:.8125rem;font-weight:600;cursor:pointer}
+  .chip:hover{background:#e0e9ff;border-color:var(--blue)}
+  .chip .x{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(29,78,216,.12);font-size:.6875rem}
+  .empty p{margin:0 0 14px}
+
+  /* ---------- Mouvements réduits / contraste forcé ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+    .kpi:hover{transform:none}
+  }
+  @media (forced-colors: active){
+    .pill,.rank,.prio,.kpi,.hyp,.avatar,dl.facts > div{border:1px solid CanvasText}
+    tr.lvl-crit > td:first-child,tr.lvl-high > td:first-child{border-left:4px solid CanvasText}
+  }
+
+  /* ---------- Tablette ---------- */
+  @media (max-width:980px){
+    .cols{grid-template-columns:minmax(0,1fr)}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width:640px){
+    .bar{padding:0 16px;min-height:56px}
+    .who{font-size:.8125rem}
+    main{padding:24px 16px 56px}
+    h1{font-size:1.5rem}
+    .lead{margin-bottom:24px}
+    .kpis{gap:10px}
+    .kpi{grid-template-columns:1fr;grid-template-areas:"ic" "num" "lbl" "on";padding:14px;border-radius:var(--r)}
+    .kpi-ic{width:34px;height:34px;border-radius:10px;margin-bottom:10px}
+    .kpi-ic svg{width:18px;height:18px}
+    .kpi b{font-size:1.625rem}
+    .kpi .lbl{font-size:.8125rem}
+    .panel-top{padding:16px}
+    .search-field,.search{width:100%}
+    .card{padding:18px}
+    dl.facts{grid-template-columns:minmax(0,1fr)}
+
+    /* Filtres : le sous-menu ouvert s'insère sous son bouton, sur toute la largeur */
+    .fbar-label{flex-basis:100%}
+    .fwrap:has(.fpop:not([hidden])){flex-basis:100%}
+    .fpop{position:static;width:100%;max-width:none;margin-top:8px;box-shadow:var(--sh-1)}
+    .chips-row{padding:0 16px 16px}
+
+    /* Liste : une carte par commande, rien à faire défiler sur le côté */
+    .table-wrap{overflow-x:visible}
+    .list{min-width:0}
+    .list thead{display:none}
+    .list,.list tbody{display:block}
+    .list tr.grouprow{display:block}
+    .list th.group{display:block;padding:12px 16px}
+    .list tr.row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:12px;align-items:center;padding:18px 16px;border-top:1px solid var(--line)}
+    .list tr.row td{display:block;padding:0 !important;border:none;min-width:0;overflow-wrap:anywhere;text-align:left !important}
+    .list tr.row > td:first-child{box-shadow:none;order:2;justify-self:end}
+    .list tr.row > td:nth-child(2){order:1}
+    .list tr.row > td:nth-child(n+3){order:3;grid-column:1 / -1}
+    .list tr.row.lvl-crit{box-shadow:inset 4px 0 0 var(--red)}
+    .list tr.row.lvl-high{box-shadow:inset 4px 0 0 var(--orange)}
+    .list tr.row td:nth-child(3),.list tr.row td:nth-child(4),.list tr.row td:nth-child(5){padding-top:12px !important;border-top:1px solid var(--line)}
+    .list tr.row td[data-label]:nth-child(n+3)::before{content:attr(data-label);display:block;font-size:.6875rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+    .list tr.row td:last-child .btn{width:100%;min-height:48px;font-size:.9375rem}
+
+    /* Tableaux du détail : tiennent dans la largeur */
+    .card table{min-width:0;font-size:.875rem}
+    .card th,.card td{padding:8px 6px}
+    .card thead th{font-size:.6875rem;white-space:normal}
+    .card td,.card tbody th{overflow-wrap:anywhere}
+    .card td.num,.card th.num{width:1%;white-space:nowrap}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Aller au contenu principal</a>
+<header>
+  <div class="bar">
+    <a class="logo" href="#/">Distrilog <span>· Achats</span></a>
+    <p class="who">Acheteuse : Camille Roux · <span class="sr-only">Nous sommes le </span><time id="today"></time></p>
+  </div>
+</header>
+<p class="fake" role="note"><strong>Données fictives</strong> · entreprises, personnes et adresses e-mail inventées ; dates calculées à partir d'aujourd'hui.</p>
+<main id="app" tabindex="-1"></main>
+<div id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+/* Prototype statique : données fictives, aucun envoi réel. */
+
+const TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);   // date du jour : toutes les dates fictives en dépendent
+const BUYER = "Camille Roux";
+
+/* ---------- Hypothèses : propositions à valider avec Distrilog (service Achats) ----------
+   Chaque entrée : [titre, proposition, question à valider]. Elles sont affichées dans l'interface. */
+const HYP = {
+  H1: ["Définition du retard",
+    "considérer une commande fournisseur comme en retard dès que la date de livraison confirmée par le fournisseur est dépassée et que tout n'a pas été reçu. Une commande reçue en partie reste donc en retard.",
+    "faut-il prévoir une tolérance de quelques jours avant de parler de retard ?"],
+  H2: ["Commande liée à un client",
+    "considérer qu'une commande fournisseur est « liée à un client » dès qu'au moins un de ses articles a été acheté pour une commande client précise. Sinon, elle est « pour le stock ».",
+    "ce lien entre commande fournisseur et commande client existe-t-il dans vos outils actuels, et sous quelle forme ?"],
+  H3: ["Ordre des commandes liées à un client",
+    "faire passer d'abord la commande dont la livraison promise au client est la plus proche, puis, à date égale, la plus en retard.",
+    "d'autres critères doivent-ils compter (importance du client, montant, pénalités de retard) ?"],
+  H4: ["Ordre des commandes pour le stock",
+    "faire passer d'abord la commande la plus en retard, sans tenir compte du niveau de stock ni du montant.",
+    "le risque de rupture de stock doit-il entrer en compte ?"],
+  H5: ["Mode et contenu de la relance",
+    "relancer par e-mail le contact indiqué dans la fiche fournisseur, ou par téléphone avec un compte rendu saisi par l'acheteuse. Le message type mentionne un client à livrer, sans le nommer, et demande une date de livraison ferme.",
+    "le ton du message type et la mention d'un client en attente vous conviennent-ils ?"],
+  H6: ["Fréquence des relances",
+    "ne fixer aucun délai minimum entre deux relances et ne faire aucune relance automatique : l'acheteuse décide quand relancer.",
+    "souhaitez-vous un rappel, ou une relance automatique, au bout d'un certain délai ?"],
+  H7: ["Calcul des jours",
+    "compter les retards et les délais en jours calendaires (week-ends et jours fériés compris).",
+    "faut-il plutôt compter en jours ouvrés ?"],
+  H8: ["Nouvelle date annoncée par le fournisseur",
+    "enregistrer la date annoncée en réponse à une relance à côté de la date confirmée d'origine, sans la remplacer : le retard reste calculé sur la date d'origine et la commande reste dans la liste jusqu'à réception complète. Seule la dernière date annoncée compte.",
+    "la nouvelle date doit-elle au contraire remplacer la date confirmée (la commande sortirait alors de la liste tant que cette date n'est pas dépassée) ?"],
+  H9: ["Alerte « client livré en retard »",
+    "afficher l'alerte quand la date annoncée par le fournisseur tombe strictement après la date promise au client, sans compter le délai de préparation et de transport vers le client. Une arrivée chez Distrilog le jour même ne déclenche donc pas d'alerte.",
+    "quel délai faut-il prévoir entre la réception chez Distrilog et la livraison au client ?"],
+  H10: ["Niveau de priorité (trait et point de couleur)",
+    "« Critique » (rouge) pour une commande liée à un client dont la date de livraison promise est dépassée, ou dont la nouvelle date annoncée tombe après cette date (voir H9) ; « Haute » (orange) pour les autres commandes liées à un client ; « Normale » (gris) pour les commandes pour le stock.",
+    "ces trois niveaux et leur définition vous conviennent-ils ?"],
+};
+
+/* ---------- Données fictives ----------
+   Entreprises, personnes et adresses inventées (domaines .example).
+   Toutes les dates sont calculées par rapport à la date du jour :
+   j(-5) = il y a 5 jours, j(3) = dans 3 jours. */
+function j(n){ const x = new Date(TODAY); x.setDate(x.getDate() + n);
+  return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`; }
+
+const SUPPLIERS = {
+  lum: { name:"Lumitech Industrie",   contact:"Julien Perrot",   email:"j.perrot@lumitech.example" },
+  fer: { name:"Ferrand Outillage",    contact:"Sophie Ferrand",  email:"commandes@ferrand-outillage.example" },
+  ver: { name:"Câbles Vernier",       contact:"Marc Lemoine",    email:"adv@cables-vernier.example" },
+  sec: { name:"Sécurinox",            contact:"Nadia Benali",    email:"n.benali@securinox.example" },
+  del: { name:"Fournitures Delorme",  contact:"Paul Delorme",    email:"p.delorme@fournitures-delorme.example" },
+  hyd: { name:"Hydrobat Pompes",      contact:"Élodie Garnier",  email:"service.client@hydrobat.example" },
+  mar: { name:"Visserie Martel",      contact:"Thomas Martel",   email:"t.martel@visserie-martel.example" },
+  dom: { name:"Domotik Arnaud",       contact:"Inès Arnaud",     email:"i.arnaud@domotik-arnaud.example" },
+  san: { name:"Sanitaires Quentel",   contact:"Yann Quentel",    email:"adv@sanitaires-quentel.example" },
+  orl: { name:"Peintures Orlane",     contact:"Léa Fontaine",    email:"l.fontaine@peintures-orlane.example" },
+  cou: { name:"Emballages Coudray",   contact:"Hugo Coudray",    email:"commandes@emballages-coudray.example" },
+};
+
+const ORDERS = [
+  /* ===== En retard, liées à un client ===== */
+  // Retard léger, client à livrer demain, jamais relancée
+  { id:"CF-1203", sup:"sec", ordered:j(-16), confirmed:j(-2), amount:2295,
+    lines:[ {ref:"SEC-EXT-6P", label:"Extincteur poudre ABC 6 kg", qty:45, got:0} ],
+    clients:[ {id:"CC-0961", name:"Lycée des Forges", due:j(1)} ],
+    reminders:[] },
+  // Retard léger, client déjà en retard (date client dépassée), jamais relancée
+  { id:"CF-1212", sup:"dom", ordered:j(-10), confirmed:j(-1), amount:1870,
+    lines:[ {ref:"DOM-THERM-W", label:"Thermostat connecté Wi-Fi", qty:25, got:0} ],
+    clients:[ {id:"CC-0975", name:"Résidence Les Aulnes", due:j(-1)} ],
+    reminders:[] },
+  // Retard moyen, livraison partielle, déjà relancée une fois
+  { id:"CF-1191", sup:"fer", ordered:j(-22), confirmed:j(-5), amount:3120,
+    lines:[ {ref:"FER-PERF18", label:"Perforateur sans fil 18 V", qty:12, got:0},
+            {ref:"FER-BAT5", label:"Batterie 18 V 5 Ah", qty:24, got:24} ],
+    clients:[ {id:"CC-0944", name:"BTP Morel & Fils", due:j(2)} ],
+    reminders:[ {date:j(-4), how:"E-mail", note:"Pas de réponse à ce jour."} ] },
+  // Retard moyen, rien reçu, jamais relancée
+  { id:"CF-1184", sup:"lum", ordered:j(-28), confirmed:j(-8), amount:8640,
+    lines:[ {ref:"LUM-PRJ150", label:"Projecteur LED 150 W, IP65", qty:40, got:0},
+            {ref:"LUM-FIX-02", label:"Lyre de fixation inox", qty:40, got:0} ],
+    clients:[ {id:"CC-0921", name:"Hôtel Belvédère", due:j(5)} ],
+    reminders:[] },
+  // Retard important, partielle, deux clients impactés, relancée deux fois
+  { id:"CF-1150", sup:"ver", ordered:j(-43), confirmed:j(-20), amount:12480,
+    lines:[ {ref:"VER-U1000-3G2.5", label:"Câble U-1000 R2V 3G2,5 – touret 500 m", qty:6, got:2},
+            {ref:"VER-H07-1.5", label:"Fil H07V-U 1,5 mm² – couronne 100 m", qty:30, got:30} ],
+    clients:[ {id:"CC-0870", name:"Clinique des Tilleuls", due:j(10)},
+              {id:"CC-0902", name:"Électricité Picard", due:j(27)} ],
+    reminders:[ {date:j(-16), how:"E-mail", note:"Le fournisseur annonce une livraison partielle."},
+                {date:j(-9), how:"Téléphone", note:"Reste 4 tourets, date non confirmée."} ] },
+  // Retard très important, rien reçu, relancée trois fois
+  { id:"CF-1140", sup:"san", ordered:j(-50), confirmed:j(-30), amount:9960,
+    lines:[ {ref:"SAN-WC-SUSP", label:"Pack WC suspendu avec bâti", qty:18, got:0},
+            {ref:"SAN-LAV-60", label:"Lavabo céramique 60 cm", qty:18, got:0} ],
+    clients:[ {id:"CC-0850", name:"Promotion Habitat Ouest", due:j(14)} ],
+    reminders:[ {date:j(-25), how:"E-mail", note:""},
+                {date:j(-18), how:"E-mail", note:"Rupture annoncée chez leur fabricant."},
+                {date:j(-10), how:"Téléphone", note:"Nouvelle date évoquée mais non confirmée par écrit."} ] },
+  // Retard important, partielle, client lointain, relancée une fois
+  { id:"CF-1165", sup:"lum", ordered:j(-35), confirmed:j(-12), amount:5310,
+    lines:[ {ref:"LUM-RGL60", label:"Réglette LED étanche 60 cm", qty:150, got:90} ],
+    clients:[ {id:"CC-0889", name:"Transports Garnier", due:j(29)} ],
+    reminders:[ {date:j(-7), how:"E-mail", note:"Relance sur le solde de 60 réglettes."} ] },
+
+  /* ===== En retard, pour le stock ===== */
+  // Retard léger, partielle, jamais relancée
+  { id:"CF-1208", sup:"cou", ordered:j(-12), confirmed:j(-1), amount:780,
+    lines:[ {ref:"COU-CART-40", label:"Carton double cannelure 40×30×30", qty:500, got:300},
+            {ref:"COU-ADH-PP", label:"Ruban adhésif PP 50 mm", qty:120, got:120} ],
+    clients:[], reminders:[] },
+  // Retard léger, jamais relancée
+  { id:"CF-1199", sup:"mar", ordered:j(-19), confirmed:j(-3), amount:615,
+    lines:[ {ref:"MAR-CHV-8", label:"Cheville nylon 8 mm (boîte de 100)", qty:120, got:0} ],
+    clients:[], reminders:[] },
+  // Retard moyen, déjà relancée
+  { id:"CF-1186", sup:"fer", ordered:j(-24), confirmed:j(-6), amount:1340,
+    lines:[ {ref:"FER-NIV-120", label:"Niveau à bulle 120 cm", qty:30, got:0} ],
+    clients:[], reminders:[ {date:j(-2), how:"E-mail", note:""} ] },
+  // Retard moyen, jamais relancée
+  { id:"CF-1177", sup:"hyd", ordered:j(-30), confirmed:j(-9), amount:4780,
+    lines:[ {ref:"HYD-VIDE-400", label:"Pompe de relevage eaux chargées 400 W", qty:10, got:0},
+            {ref:"HYD-FLOT", label:"Interrupteur à flotteur", qty:20, got:0} ],
+    clients:[], reminders:[] },
+  // Retard important, déjà relancée
+  { id:"CF-1120", sup:"del", ordered:j(-41), confirmed:j(-15), amount:940,
+    lines:[ {ref:"DEL-ETQ-100", label:"Étiquettes logistiques 100×150 (rouleau)", qty:200, got:0} ],
+    clients:[], reminders:[ {date:j(-10), how:"E-mail", note:""} ] },
+  // Retard important, partielle, relancée deux fois
+  { id:"CF-1131", sup:"orl", ordered:j(-45), confirmed:j(-25), amount:3650,
+    lines:[ {ref:"ORL-ACR-15", label:"Peinture acrylique blanc mat 15 L", qty:60, got:35},
+            {ref:"ORL-SOUS-10", label:"Sous-couche universelle 10 L", qty:40, got:40} ],
+    clients:[], reminders:[ {date:j(-20), how:"E-mail", note:""},
+                            {date:j(-12), how:"Téléphone", note:"Solde promis « sous quinze jours »."} ] },
+
+  /* ===== Pas en retard : doivent être exclues de la liste (contrôle de H1) ===== */
+  // Date confirmée encore à venir (même liée à un client)
+  { id:"CF-1210", sup:"fer", ordered:j(-9), confirmed:j(8), amount:1450,
+    lines:[ {ref:"FER-MEUL125", label:"Meuleuse 125 mm", qty:10, got:0} ],
+    clients:[ {id:"CC-0980", name:"Atelier Mécanique Roussel", due:j(15)} ],
+    reminders:[] },
+  // Date confirmée dépassée mais tout a été reçu
+  { id:"CF-1195", sup:"lum", ordered:j(-20), confirmed:j(-4), amount:2180,
+    lines:[ {ref:"LUM-SPOT-GU10", label:"Spot encastrable GU10 orientable", qty:200, got:200} ],
+    clients:[], reminders:[] },
+];
+
+/* ---------- Outils ---------- */
+const MS = 86400000;
+const d = s => { const [y,m,j] = s.split("-").map(Number); return new Date(y, m-1, j); };
+const fr = s => d(s).toLocaleDateString("fr-FR", {day:"2-digit", month:"2-digit", year:"numeric"});
+const frLong = s => d(s).toLocaleDateString("fr-FR", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+const todayIso = () => `${TODAY.getFullYear()}-${String(TODAY.getMonth()+1).padStart(2,"0")}-${String(TODAY.getDate()).padStart(2,"0")}`;
+const diff = (a, b) => Math.round((b - a) / MS);
+const euros = n => n.toLocaleString("fr-FR", {style:"currency", currency:"EUR"});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const jours = n => n + (Math.abs(n) > 1 ? " jours" : " jour");
+const icon = ch => `<span class="icon" aria-hidden="true">${ch}</span>`;
+/* Initiales du fournisseur (décoratives) */
+const initials = name => name.split(/[\s-]+/).filter(w => /^[A-ZÀ-Ý]/.test(w)).slice(0, 2).map(w => w[0]).join("");
+/* Pictogrammes des compteurs (décoratifs, traits simples) */
+const svg = p => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICONS = {
+  all:    svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  client: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
+  stock:  svg('<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>'),
+  never:  svg('<path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>'),
+};
+/* Étiquette d'hypothèse : un vrai bouton, utilisable au clavier, dont le nom commence par le texte visible */
+const tag = id => `<button type="button" class="hyp" data-hyp="${id}" aria-label="Hypothèse ${id} : ${esc(HYP[id][0])}, proposition à valider">Hypothèse ${id}</button>`;
+
+/* Annonce pour les lecteurs d'écran (zone de statut permanente) */
+const statusEl = document.getElementById("status");
+let statusTimer;
+function announce(text){
+  clearTimeout(statusTimer);
+  statusEl.textContent = "";
+  statusTimer = setTimeout(() => statusEl.textContent = text, 60);
+}
+
+const lateDays  = o => diff(d(o.confirmed), TODAY);                                  // H7
+const leftQty   = o => o.lines.reduce((s, l) => s + l.qty - l.got, 0);
+const isLate    = o => lateDays(o) > 0 && leftQty(o) > 0;                           // H1
+const isPartial = o => leftQty(o) > 0 && o.lines.some(l => l.got > 0);
+const forClient = o => o.clients.length > 0;                                        // H2
+const clientDue = o => o.clients.map(c => c.due).sort()[0];
+const lastRem   = o => o.reminders[o.reminders.length - 1];
+function dueText(iso){
+  const n = diff(TODAY, d(iso));
+  if (n < 0) return "dépassée de " + jours(-n);
+  if (n === 0) return "aujourd'hui";
+  if (n === 1) return "demain";
+  return "dans " + n + " jours";
+}
+
+/* Priorité : liées à un client d'abord (demande), puis H3 / H4 */
+function priority(a, b){
+  if (forClient(a) !== forClient(b)) return forClient(a) ? -1 : 1;
+  if (forClient(a) && clientDue(a) !== clientDue(b)) return clientDue(a) < clientDue(b) ? -1 : 1;
+  return lateDays(b) - lateDays(a);
+}
+const lateSorted = () => ORDERS.filter(isLate).sort(priority);
+/* Niveau de priorité affiché (H10) : écrit en toutes lettres, pas seulement en couleur */
+const level = o => !forClient(o) ? "norm" : (clientDue(o) < todayIso() || clientsAtRisk(o, announced(o)).length) ? "crit" : "high";
+const LEVEL_TXT = { crit:"Critique", high:"Haute", norm:"Normale" };
+
+/* ---------- Encadré des hypothèses ---------- */
+function hypBox(){
+  return `<details class="hyp-box" id="hypBox">
+    <summary>Prototype : ${Object.keys(HYP).length} hypothèses à valider avec Distrilog (service Achats)</summary>
+    <p>Données fictives, aucun e-mail réellement envoyé. Les règles ci-dessous sont des propositions : aucune n'a encore été validée. Chacune est signalée à l'écran par une étiquette <span class="hyp">Hypothèse</span> : cliquez dessus pour la lire.</p>
+    <ol>${Object.entries(HYP).map(([id,[t,prop,ask]]) => `<li id="hyp-${id}" tabindex="-1"><b>${id} – ${esc(t)}</b><br>
+      <span>Proposition : ${esc(prop)}</span><br><span class="ask">À valider : ${esc(ask)}</span></li>`).join("")}</ol>
+  </details>`;
+}
+
+/* ---------- Écran 1 : liste ---------- */
+/* f : valeurs cochées dans chaque sous-menu de filtre ; open : sous-menu ouvert */
+const view = { filter:"all", q:"", f:{ sup:[], prio:[], late:[], cli:[], rec:[], rel:[] }, open:null };
+let searchTimer;
+
+/* Filtres du tableau (sous-menus). Dans un même sous-menu, les choix s'additionnent (OU) ;
+   d'un sous-menu à l'autre, ils se combinent (ET). Les tranches de retard et de date client
+   ne servent qu'à trier la lecture : ce ne sont pas des règles métier. */
+const FILTERS = [
+  { key:"sup", label:"Fournisseur",
+    options: all => [...new Set(all.map(o => o.sup))].sort((a, b) => SUPPLIERS[a].name.localeCompare(SUPPLIERS[b].name, "fr"))
+      .map(k => ({ v:k, t:SUPPLIERS[k].name })),
+    test: (o, v) => o.sup === v },
+  { key:"prio", label:"Priorité",
+    options: () => [{v:"crit",t:"Critique"},{v:"high",t:"Haute"},{v:"norm",t:"Normale"}],
+    test: (o, v) => level(o) === v },
+  { key:"late", label:"Retard",
+    options: () => [{v:"s",t:"1 à 3 jours"},{v:"m",t:"4 à 10 jours"},{v:"l",t:"Plus de 10 jours"}],
+    test: (o, v) => { const n = lateDays(o); return v === "s" ? n <= 3 : v === "m" ? n >= 4 && n <= 10 : n > 10; } },
+  { key:"cli", label:"Livraison client",
+    options: () => [{v:"past",t:"Date client dépassée"},{v:"week",t:"Dans les 7 prochains jours"},{v:"later",t:"Dans plus de 7 jours"},{v:"none",t:"Aucun client (stock)"}],
+    test: (o, v) => {
+      if (!forClient(o)) return v === "none";
+      const n = diff(TODAY, d(clientDue(o)));
+      return v === "past" ? n < 0 : v === "week" ? n >= 0 && n <= 7 : v === "later" ? n > 7 : false;
+    } },
+  { key:"rec", label:"Réception",
+    options: () => [{v:"none",t:"Rien reçu"},{v:"partial",t:"Reçue en partie"}],
+    test: (o, v) => v === "partial" ? isPartial(o) : !isPartial(o) },
+  { key:"rel", label:"Relance",
+    options: () => [{v:"never",t:"Jamais relancée"},{v:"mail",t:"Dernière relance par e-mail"},{v:"tel",t:"Dernière relance par téléphone"},{v:"date",t:"Nouvelle date annoncée"}],
+    test: (o, v) => v === "never" ? !o.reminders.length : v === "date" ? !!announced(o)
+      : !!lastRem(o) && lastRem(o).how === (v === "mail" ? "E-mail" : "Téléphone") },
+];
+const activeFilters = () => FILTERS.filter(f => view.f[f.key].length);
+const passFilters = o => activeFilters().every(f => view.f[f.key].some(v => f.test(o, v)));
+
+/* Ouvre / ferme un sous-menu sans tout redessiner */
+function setOpen(key, focusButton){
+  const prev = view.open;
+  view.open = key;
+  app.querySelectorAll(".fbtn").forEach(b => {
+    const on = b.dataset.k === key;
+    b.setAttribute("aria-expanded", on);
+    document.getElementById("fp-" + b.dataset.k).hidden = !on;
+  });
+  if (focusButton && prev) document.getElementById("fb-" + prev)?.focus();
+}
+/* Fermer au clic en dehors et avec la touche Échap */
+document.addEventListener("click", e => {
+  if (view.open && !e.target.closest(".fwrap")) setOpen(null);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && view.open){ e.preventDefault(); setOpen(null, true); }
+});
+
+function renderList(){
+  const all = lateSorted();
+  const n = {
+    all: all.length,
+    client: all.filter(forClient).length,
+    stock: all.filter(o => !forClient(o)).length,
+    never: all.filter(o => !o.reminders.length).length,
+  };
+  const q = view.q.trim().toLowerCase();
+  const shown = all.filter(o => {
+    if (view.filter === "client" && !forClient(o)) return false;
+    if (view.filter === "stock" && forClient(o)) return false;
+    if (view.filter === "never" && o.reminders.length) return false;
+    if (!passFilters(o)) return false;
+    const text = [o.id, SUPPLIERS[o.sup].name, ...o.clients.map(c => c.id + " " + c.name)].join(" ").toLowerCase();
+    return !q || text.includes(q);
+  });
+
+  /* Barre de filtres : un bouton par filtre, qui ouvre un sous-menu de cases à cocher */
+  const active = activeFilters();
+  const plural = (k, w) => `${k} ${w}${k > 1 ? "s" : ""}`;
+  const fbar = `<div class="fbar" role="group" aria-label="Filtres du tableau">
+      <span class="fbar-label" aria-hidden="true">Filtrer :</span>
+      ${FILTERS.map(f => {
+        const sel = view.f[f.key], open = view.open === f.key;
+        return `<div class="fwrap">
+          <button type="button" class="fbtn ${sel.length ? "on" : ""}" id="fb-${f.key}" data-k="${f.key}" aria-expanded="${open}" aria-controls="fp-${f.key}">
+            ${f.label}${sel.length ? `<span class="fcount"><span class="sr-only"> : </span>${sel.length}<span class="sr-only"> choix coché${sel.length > 1 ? "s" : ""}</span></span>` : ""}<span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="fpop" id="fp-${f.key}" ${open ? "" : "hidden"}>
+            <fieldset><legend class="fpop-title">${f.label}</legend>
+              ${f.options(all).map(op => {
+                const k = all.filter(o => f.test(o, op.v)).length;
+                return `<label class="fopt"><input type="checkbox" id="fo-${f.key}-${op.v}" data-k="${f.key}" data-v="${op.v}" ${sel.includes(op.v) ? "checked" : ""}>
+                  <span>${esc(op.t)}</span><span class="fn" aria-hidden="true">${k}</span><span class="sr-only"> (${plural(k, "commande")})</span></label>`;
+              }).join("")}
+            </fieldset>
+            <div class="fpop-foot">
+              <button type="button" class="link" data-clear="${f.key}" ${sel.length ? "" : "disabled"}>Effacer<span class="sr-only"> le filtre ${f.label}</span></button>
+              <button type="button" class="btn xs" data-close="${f.key}">Fermer</button>
+            </div>
+          </div>
+        </div>`;
+      }).join("")}
+      ${active.length ? `<button type="button" class="link" id="fReset">Réinitialiser les filtres</button>` : ""}
+    </div>`;
+  const chips = active.length ? `<div class="chips-row">
+      <p class="fresult">${plural(shown.length, "commande")} sur ${all.length}</p>
+      <ul class="chips" aria-label="Filtres actifs">
+        ${active.flatMap(f => view.f[f.key].map(v => {
+          const t = f.options(all).find(op => op.v === v)?.t || v;
+          return `<li><button type="button" class="chip" data-k="${f.key}" data-v="${v}" aria-label="Retirer le filtre ${f.label} : ${esc(t)}">${f.label} : ${esc(t)}<span class="x" aria-hidden="true">✕</span></button></li>`;
+        })).join("")}
+      </ul></div>` : "";
+
+  const kpi = (key, cls, label) =>
+    `<button type="button" class="kpi ${cls}" data-f="${key}" aria-pressed="${view.filter === key}">
+      <span class="kpi-ic" aria-hidden="true">${ICONS[key]}</span>
+      <b>${n[key]}</b><span class="lbl">${label}</span><span class="on">${icon("✓")}Filtre actif</span></button>`;
+
+  const row = o => {
+    const cl = forClient(o), s = SUPPLIERS[o.sup], r = lastRem(o), lv = level(o);
+    return `<tr class="row lvl-${lv}" data-id="${o.id}">
+      <td data-label="Priorité"><span class="rank"><span class="sr-only">Priorité </span><b>${all.indexOf(o) + 1}</b> ${LEVEL_TXT[lv]}</span></td>
+      <td data-label="Commande"><div class="ord"><span class="avatar" aria-hidden="true">${initials(s.name)}</span>
+        <div><span class="strong">${o.id}</span><br><span class="muted">${esc(s.name)}</span></div></div></td>
+      <td data-label="Retard"><span class="late">${jours(lateDays(o))}</span><br><span class="muted">livraison confirmée le ${fr(o.confirmed)}</span>
+        ${isPartial(o) ? `<br><span class="pill blue">Reçue en partie</span>` : ""}
+        ${announced(o) ? `<br><span class="muted">nouvelle date annoncée : <strong>${fr(announced(o))}</strong></span>` : ""}</td>
+      <td data-label="Client">${cl
+        ? `${clientsAtRisk(o, announced(o)).length ? `<span class="pill red">${icon("⚠")}Client livré en retard</span>` : `<span class="pill red">Client en attente</span>`}<br>${o.clients.map(c => `<span class="muted">${esc(c.name)}</span>`).join("<br>")}
+           <br><span class="muted">À livrer au client le <strong>${fr(clientDue(o))}</strong> (${dueText(clientDue(o))})</span>`
+        : `<span class="pill grey">Pour le stock</span>`}</td>
+      <td data-label="Relance">${r
+        ? `<span class="pill green">Relancée</span><br><span class="muted">le ${fr(r.date)} (${r.how.toLowerCase()})</span>`
+        : `<span class="pill amber">Jamais relancée</span>`}</td>
+      <td><a class="btn sm" href="#/commande/${o.id}">${r ? "Voir / relancer" : "Relancer"}<span class="sr-only"> la commande ${o.id}</span></a></td>
+    </tr>`;
+  };
+
+  const groups = [
+    { rows: shown.filter(forClient), title: "Liées à une commande client · livraison client la plus proche d'abord " + tag("H3") },
+    { rows: shown.filter(o => !forClient(o)), title: "Pour le stock · la plus en retard d'abord " + tag("H4") },
+  ].filter(g => g.rows.length);
+
+  const labels = {all:"toutes les commandes en retard", client:"les commandes liées à un client", stock:"les commandes pour le stock", never:"les commandes jamais relancées"};
+
+  app.innerHTML = `${hypBox()}
+    <h1 tabindex="-1">Commandes fournisseurs en retard</h1>
+    <p class="lead">Situation au ${frLong(todayIso())}. En retard = date de livraison confirmée par le fournisseur dépassée et marchandise pas entièrement reçue. ${tag("H1")}${tag("H7")}</p>
+
+    <div class="kpis" role="group" aria-label="Compteurs : cliquer pour filtrer la liste">
+      ${kpi("all","blue","Commandes en retard")}
+      ${kpi("client","red","Liées à une commande client")}
+      ${kpi("stock","","Pour le stock")}
+      ${kpi("never","amber","Jamais relancées")}
+    </div>
+    <p class="kpi-help">Cliquez sur un compteur pour filtrer. Affichage : ${labels[view.filter]}.</p>
+
+    <section class="panel" aria-labelledby="listTitle">
+      <div class="panel-top">
+        <div><h2 id="listTitle">Par ordre de priorité</h2>
+          <p class="muted" style="margin:0">Les commandes liées à un client passent en premier ${tag("H2")}${tag("H10")}</p></div>
+        <div class="search-field">
+          <label for="q">Rechercher une commande</label>
+          <input class="search" id="q" type="search" placeholder="N°, fournisseur, client…" value="${esc(view.q)}" autocomplete="off">
+        </div>
+        ${fbar}
+      </div>
+      ${chips}
+      ${shown.length ? `<div class="table-wrap"><table class="list">
+        <caption class="sr-only">Commandes fournisseurs en retard, ${shown.length} affichées, par ordre de priorité.</caption>
+        <thead><tr><th scope="col">Priorité</th><th scope="col">Commande / fournisseur</th><th scope="col">Retard</th><th scope="col">Client concerné</th><th scope="col">Dernière relance</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+        ${groups.map(g => `<tbody><tr class="grouprow"><th class="group" colspan="6" scope="rowgroup">${g.title}</th></tr>${g.rows.map(row).join("")}</tbody>`).join("")}
+        </table></div>`
+      : `<div class="empty"><p>Aucune commande ne correspond.</p>
+          ${active.length ? `<button type="button" class="btn ghost" id="fReset2">Réinitialiser les filtres</button>` : ""}</div>`}
+    </section>`;
+
+  /* --- Sous-menus de filtres --- */
+  /* sel peut lister plusieurs sélecteurs séparés par « | » : le premier présent reçoit le focus */
+  const refocus = sel => { const el = sel.split("|").map(s => app.querySelector(s)).find(Boolean); el && el.focus(); };
+  const afterFilter = focusSel => { renderList(); refocus(focusSel); announce(countText()); };
+  app.querySelectorAll(".fbtn").forEach(b => b.onclick = () => setOpen(view.open === b.dataset.k ? null : b.dataset.k));
+  app.querySelectorAll(".fopt input").forEach(cb => cb.onchange = () => {
+    const list = view.f[cb.dataset.k];
+    view.f[cb.dataset.k] = cb.checked ? [...list, cb.dataset.v] : list.filter(v => v !== cb.dataset.v);
+    afterFilter("#" + cb.id);                       // le sous-menu reste ouvert, le focus reste sur la case
+  });
+  app.querySelectorAll("[data-clear]").forEach(b => b.onclick = () => {
+    view.f[b.dataset.clear] = []; afterFilter(`#fp-${b.dataset.clear} input`);
+  });
+  app.querySelectorAll("[data-close]").forEach(b => b.onclick = () => { setOpen(null); refocus("#fb-" + b.dataset.close); });
+  app.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+    view.f[c.dataset.k] = view.f[c.dataset.k].filter(v => v !== c.dataset.v);
+    afterFilter(".chip|#q");                        // focus sur le filtre actif suivant, sinon sur la recherche
+  });
+  app.querySelectorAll("#fReset, #fReset2").forEach(b => b.onclick = () => {
+    Object.keys(view.f).forEach(k => view.f[k] = []); view.open = null; afterFilter("#q");
+  });
+
+  /* Filtres : la sélection est rendue, puis le focus revient sur le même compteur */
+  app.querySelectorAll(".kpi").forEach(b => b.onclick = () => {
+    view.filter = view.filter === b.dataset.f ? "all" : b.dataset.f;
+    renderList();
+    app.querySelector(`.kpi[data-f="${b.dataset.f}"]`).focus();
+    announce(`Filtre : ${labels[view.filter]}. ${countText()}`);
+  });
+  const input = app.querySelector("#q");
+  input.oninput = () => {
+    view.q = input.value; const p = input.selectionStart; renderList();
+    const i = app.querySelector("#q"); i.focus(); i.setSelectionRange(p, p);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => announce(countText()), 500);
+  };
+  /* Toute la ligne est cliquable à la souris ; au clavier, on passe par le bouton de la ligne */
+  app.querySelectorAll("tr.row").forEach(tr => {
+    tr.onclick = e => { if (!e.target.closest("a, button")) location.hash = "#/commande/" + tr.dataset.id; };
+  });
+
+  function countText(){
+    const k = app.querySelectorAll("tr.row").length;
+    return k ? `${k} commande${k > 1 ? "s" : ""} affichée${k > 1 ? "s" : ""}.` : "Aucune commande ne correspond.";
+  }
+}
+
+/* ---------- Écran 2 : détail, relance et réponse du fournisseur ---------- */
+let seq = 0;   // ordre de saisie, pour trier l'historique d'une même journée
+
+/* Commandes clients livrées trop tard si le fournisseur livre à la date annoncée (H9) */
+function clientsAtRisk(o, iso){
+  if (!iso) return [];
+  return o.clients.filter(c => iso > c.due).map(c => ({ ...c, gap: diff(d(c.due), d(iso)) }));
+}
+const announced = o => o.response ? o.response.date : null;
+
+/* live = alerte annoncée immédiatement (aperçu pendant la saisie) */
+function riskHtml(o, iso, strong, live){
+  const risk = clientsAtRisk(o, iso);
+  if (!risk.length) return "";
+  return `<div class="danger" ${live ? 'role="alert"' : ""}>
+    <strong class="title">${icon("⚠")}${risk.length > 1 ? "Des clients seront livrés en retard" : "Un client sera livré en retard"}.</strong>
+    ${strong ? "Le fournisseur annonce" : "Avec"} une livraison le <strong>${fr(iso)}</strong>, après la date promise à :
+    <ul>${risk.map(c => `<li><strong>${esc(c.name)}</strong> (${c.id}) : livraison promise le ${fr(c.due)}, soit <strong>${jours(c.gap)} trop tard</strong></li>`).join("")}</ul>
+    ${tag("H9")}
+  </div>`;
+}
+
+function template(o){
+  const s = SUPPLIERS[o.sup];
+  const rest = o.lines.filter(l => l.qty > l.got)
+    .map(l => `- Réf. ${l.ref} – ${l.label} : ${l.qty - l.got} à livrer sur ${l.qty} commandé${l.qty > 1 ? "s" : ""}`).join("\n");
+  const client = forClient(o)
+    ? `\n${o.clients.length > 1 ? `Cette marchandise est destinée à des clients, dont le premier doit être livré le ${fr(clientDue(o))}.` : `Cette marchandise est destinée à un client que nous devons livrer le ${fr(clientDue(o))}.`} Ce délai est impératif pour nous.\n`
+    : "";
+  return `Bonjour ${s.contact},
+
+Notre commande ${o.id} du ${fr(o.ordered)} devait nous être livrée le ${fr(o.confirmed)}, date que vous nous aviez confirmée. À ce jour, elle ${isPartial(o) ? "ne nous a été livrée qu'en partie" : "ne nous est pas parvenue"}.
+
+Reste à livrer :
+${rest}
+${client}
+Pouvez-vous nous communiquer par retour une date de livraison ferme pour ces articles ?
+
+Merci d'avance,
+${BUYER}
+Service Achats – Distrilog`;
+}
+
+const req = `<span class="req">(obligatoire)</span>`;
+
+function renderDetail(id, flash){
+  const o = ORDERS.find(x => x.id === id);
+  if (!o){ app.innerHTML = `<a class="back" href="#/"><span aria-hidden="true">←</span> Retour à la liste</a><h1 tabindex="-1">Commande introuvable</h1>`; return; }
+  const s = SUPPLIERS[o.sup], cl = forClient(o), all = lateSorted(), rank = all.indexOf(o) + 1;
+  const ann = announced(o);
+  document.title = `Commande ${o.id} – Distrilog`;
+
+  const events = [
+    ...o.reminders.map(r => ({ ...r, kind: "relance" })),
+    ...(o.responses || []).map(r => ({ ...r, kind: "reponse" })),
+  ].sort((a, b) => a.date === b.date ? (a.seq || 0) - (b.seq || 0) : a.date < b.date ? -1 : 1).reverse();
+
+  app.innerHTML = `${hypBox()}
+    <a class="back" href="#/"><span aria-hidden="true">←</span> Retour à la liste des retards</a>
+    <h1 tabindex="-1">Commande ${o.id}</h1>
+    <p class="muted" style="margin:0">${esc(s.name)} · commandée le ${fr(o.ordered)}</p>
+    <ul class="tags" aria-label="État de la commande">
+      <li>${isLate(o) ? `<span class="pill red">En retard de ${jours(lateDays(o))}</span>` : `<span class="pill green">Pas en retard</span>`}</li>
+      <li>${cl ? `<span class="pill red">Client en attente</span>` : `<span class="pill grey">Pour le stock</span>`}</li>
+      ${isPartial(o) ? `<li><span class="pill blue">Reçue en partie</span></li>` : ""}
+      ${rank ? `<li><span class="prio lvl-${level(o)}">Priorité ${rank} sur ${all.length} · ${LEVEL_TXT[level(o)]}</span></li>` : ""}
+    </ul>
+
+    ${flash ? `<div class="ok" tabindex="-1" id="flash">${icon("✓")}${flash}</div>` : ""}
+
+    ${riskHtml(o, ann, true, false)}
+    ${cl && !clientsAtRisk(o, ann).length ? `<div class="alert"><strong>${o.clients.length > 1 ? "Des clients attendent" : "Un client attend"} cette marchandise.</strong>
+      Livraison promise au client le <strong>${fr(clientDue(o))}</strong> (${dueText(clientDue(o))}). ${tag("H2")}</div>` : ""}
+
+    <div class="cols">
+      <div>
+        <section class="card" aria-labelledby="t-info"><h2 id="t-info">Informations</h2>
+          <dl class="facts">
+            <div><dt>Fournisseur</dt><dd>${esc(s.name)}</dd></div>
+            <div><dt>Livraison confirmée</dt><dd>${fr(o.confirmed)} ${isLate(o) ? `<span class="late">(+${jours(lateDays(o))})</span>` : ""} ${tag("H7")}</dd></div>
+            ${ann ? `<div><dt>Nouvelle date annoncée</dt><dd>${fr(ann)} <span class="muted">(${dueText(ann)})</span> ${tag("H8")}</dd></div>` : ""}
+            <div><dt>Montant HT</dt><dd>${euros(o.amount)}</dd></div>
+            <div><dt>Relances</dt><dd>${o.reminders.length || "Aucune"}</dd></div>
+          </dl>
+        </section>
+
+        <section class="card" aria-labelledby="t-art"><h2 id="t-art">Articles</h2>
+          <div class="table-wrap"><table>
+          <caption class="sr-only">Articles de la commande ${o.id} : quantités commandées, reçues et restant à livrer</caption>
+          <thead><tr><th scope="col">Article</th><th scope="col" class="num">Commandé</th><th scope="col" class="num">Reçu</th><th scope="col" class="num">Reste</th></tr></thead>
+          <tbody>${o.lines.map(l => `<tr><th scope="row">${esc(l.label)}<br><span class="muted">${esc(l.ref)}</span></th>
+            <td class="num">${l.qty}</td><td class="num">${l.got}</td>
+            <td class="num ${l.qty - l.got ? "late" : ""}">${l.qty - l.got}</td></tr>`).join("")}</tbody></table></div>
+        </section>
+
+        <section class="card" aria-labelledby="t-cli"><h2 id="t-cli">Commandes clients concernées</h2>
+          ${cl ? `<div class="table-wrap"><table>
+            <caption class="sr-only">Commandes clients qui attendent cette marchandise</caption>
+            <thead><tr><th scope="col">Commande</th><th scope="col">Client</th><th scope="col">À livrer le</th></tr></thead>
+            <tbody>${o.clients.map(c => `<tr><td>${c.id}</td><td>${esc(c.name)}</td>
+              <td><strong>${fr(c.due)}</strong><br><span class="muted">${dueText(c.due)}</span>
+              ${ann && ann > c.due ? `<br><span class="pill red">${icon("⚠")}Sera livré en retard</span>` : ""}</td></tr>`).join("")}</tbody></table></div>`
+          : `<p class="muted" style="margin:0">Aucune : commande de réapprovisionnement du stock. ${tag("H2")}</p>`}
+        </section>
+
+        <section class="card" aria-labelledby="t-hist"><h2 id="t-hist">Historique</h2>
+          ${events.length ? `<ul class="history">${events.map(r => `<li class="${r.kind}">
+            <div class="strong">${fr(r.date)} · ${r.kind === "reponse" ? "Réponse du fournisseur" : "Relance par " + esc(r.how.toLowerCase())}</div>
+            <div class="muted">${r.kind === "reponse"
+              ? `Nouvelle date annoncée : <strong>${fr(r.announced)}</strong> (${esc(r.how.toLowerCase())})${r.note ? " – " + esc(r.note) : ""}`
+              : `${esc(r.by || BUYER)}${r.note ? " – " + esc(r.note) : ""}`}</div></li>`).join("")}</ul>`
+          : `<p class="muted" style="margin:0">Pas encore de relance pour cette commande.</p>`}
+        </section>
+      </div>
+
+      <div>
+        <section class="card" id="relance" aria-labelledby="t-rel"><h2 id="t-rel">Relancer le fournisseur ${tag("H5")}</h2>
+          <fieldset class="seg-wrap">
+            <legend class="legend">Moyen de relance</legend>
+            <div class="seg">
+              <label><input type="radio" name="mode" value="mail" checked> E-mail</label>
+              <label><input type="radio" name="mode" value="tel"> Téléphone</label>
+            </div>
+          </fieldset>
+
+          <form id="fMail" novalidate aria-label="Relance par e-mail">
+            <div class="field"><label for="to">Destinataire ${req}</label><input id="to" type="email" autocomplete="off" required aria-required="true" value="${esc(s.email)}"></div>
+            <div class="field"><label for="sub">Objet ${req}</label><input id="sub" required aria-required="true" value="${esc(`Relance – commande ${o.id} – date de livraison ferme demandée`)}"></div>
+            <div class="field"><label for="msg">Message ${req}</label><textarea id="msg" required aria-required="true" aria-describedby="msg-hint">${esc(template(o))}</textarea>
+              <p class="hint" id="msg-hint">Prérempli à partir de la commande. Vous pouvez le modifier avant l'envoi.</p></div>
+            <div class="actions">
+              <button class="btn" type="submit">Envoyer l'e-mail</button>
+              <button class="btn ghost" type="button" id="reset">Rétablir le message type</button>
+            </div>
+            <p class="hint">Envoi simulé : aucun e-mail ne part, la relance est ajoutée à l'historique. ${tag("H6")}</p>
+          </form>
+
+          <form id="fTel" novalidate hidden aria-label="Relance par téléphone">
+            <div class="field"><label for="who">Personne jointe</label><input id="who" value="${esc(s.contact)}"></div>
+            <div class="field"><label for="cr">Compte rendu de l'appel ${req}</label>
+              <textarea id="cr" class="short" required aria-required="true" placeholder="Ex. : rupture chez leur fabricant, le solde partira la semaine prochaine, date ferme à confirmer par e-mail."></textarea></div>
+            <div class="actions"><button class="btn" type="submit">Enregistrer l'appel</button></div>
+            <p class="hint">Si le fournisseur vous a donné une nouvelle date, saisissez-la aussi dans « Réponse du fournisseur » ci-dessous. ${tag("H6")}</p>
+          </form>
+        </section>
+
+        <section class="card" id="reponse" aria-labelledby="t-rep"><h2 id="t-rep">Réponse du fournisseur ${tag("H8")}</h2>
+          ${ann ? `<p style="margin-top:0">Dernière date annoncée : <strong>${fr(ann)}</strong>. Saisissez-en une nouvelle si elle change.</p>` : ""}
+          <form id="fRep" novalidate aria-labelledby="t-rep">
+            <div class="field"><label for="newDate">Nouvelle date de livraison annoncée ${req}</label>
+              <input id="newDate" class="narrow" type="date" required aria-required="true" min="${todayIso()}" value="${ann || ""}" ${cl ? 'aria-describedby="date-hint"' : ""}>
+              ${cl ? `<p class="hint" id="date-hint">Date promise au client : ${o.clients.map(c => `${fr(c.due)} (${esc(c.name)})`).join(", ")}.</p>` : ""}</div>
+            <div id="preview"></div>
+            <div class="field"><label for="via">Reçue par</label>
+              <select id="via" class="narrow"><option>E-mail</option><option>Téléphone</option></select></div>
+            <div class="field"><label for="repNote">Commentaire (facultatif)</label>
+              <input id="repNote" placeholder="Ex. : livraison du solde en une seule fois"></div>
+            <div class="actions"><button class="btn" type="submit">Enregistrer la réponse</button></div>
+          </form>
+        </section>
+      </div>
+    </div>`;
+
+  /* --- Relance : bascule e-mail / téléphone (les saisies sont conservées) --- */
+  const fMail = app.querySelector("#fMail"), fTel = app.querySelector("#fTel");
+  app.querySelectorAll('input[name="mode"]').forEach(r => r.onchange = () => {
+    fMail.hidden = r.value !== "mail";
+    fTel.hidden = r.value !== "tel";
+  });
+  app.querySelector("#reset").onclick = () => {
+    app.querySelector("#msg").value = template(o);
+    announce("Message type rétabli.");
+  };
+
+  fMail.onsubmit = e => {
+    e.preventDefault();
+    const to = app.querySelector("#to"), sub = app.querySelector("#sub"), msg = app.querySelector("#msg");
+    if (!to.value.trim() || !to.checkValidity()){ alertField(to, "Indiquez une adresse e-mail valide."); return; }
+    if (!sub.value.trim()){ alertField(sub, "Indiquez un objet."); return; }
+    if (!msg.value.trim()){ alertField(msg, "Le message est vide."); return; }
+    o.reminders.push({ date: todayIso(), seq: ++seq, how: "E-mail", by: BUYER, note: "Envoyé à " + to.value.trim() });
+    done(`E-mail de relance envoyé à ${to.value.trim()} (envoi simulé) et ajouté à l'historique.`);
+  };
+  fTel.onsubmit = e => {
+    e.preventDefault();
+    const who = app.querySelector("#who"), cr = app.querySelector("#cr");
+    if (!cr.value.trim()){ alertField(cr, "Saisissez le compte rendu de l'appel."); return; }
+    o.reminders.push({ date: todayIso(), seq: ++seq, how: "Téléphone", by: BUYER,
+      note: (who.value.trim() ? "Appel à " + who.value.trim() + ". " : "") + cr.value.trim() });
+    done("Appel enregistré dans l'historique.");
+  };
+
+  /* --- Réponse du fournisseur : alerte en direct puis enregistrement --- */
+  const dateIn = app.querySelector("#newDate"), preview = app.querySelector("#preview");
+  const showPreview = () => {
+    const v = dateIn.value;
+    if (!v || v === ann){ preview.innerHTML = ""; return; }   // date déjà enregistrée : l'alerte est en haut
+    preview.innerHTML = clientsAtRisk(o, v).length
+      ? riskHtml(o, v, false, true)
+      : (cl ? `<div class="fine" role="status">${icon("✓")}Avec cette date, les clients concernés peuvent être livrés à temps. ${tag("H9")}</div>` : "");
+  };
+  dateIn.addEventListener("change", showPreview);
+  dateIn.addEventListener("input", showPreview);
+  showPreview();
+
+  app.querySelector("#fRep").onsubmit = e => {
+    e.preventDefault();
+    const v = dateIn.value;
+    if (!v){ alertField(dateIn, "Indiquez la date annoncée par le fournisseur."); return; }
+    if (v < todayIso()){ alertField(dateIn, "La date annoncée ne peut pas être déjà passée."); return; }
+    const via = app.querySelector("#via").value, note = app.querySelector("#repNote").value.trim();
+    o.response = { date: v };
+    (o.responses = o.responses || []).push({ date: todayIso(), seq: ++seq, announced: v, how: via, note });
+    const risk = clientsAtRisk(o, v).length;
+    done(`Nouvelle date enregistrée : livraison annoncée le ${fr(v)}.`,
+      risk ? ` Attention : ${risk > 1 ? "des clients seront livrés" : "un client sera livré"} en retard.` : "");
+  };
+
+  /* Après un enregistrement : nouvel affichage, focus sur la confirmation, annonce vocale */
+  function done(text, extra = ""){
+    renderDetail(id, text);
+    const f = app.querySelector("#flash");
+    f.focus({ preventScroll: true });
+    f.scrollIntoView({ block: "center" });
+    announce(text + extra);
+  }
+}
+
+/* Erreur de saisie : message visible sous le champ, relié au champ, focus sur le champ */
+function alertField(el, text){
+  const errId = el.id + "-err";
+  el.parentNode.querySelector("#" + errId)?.remove();
+  const p = document.createElement("p");
+  p.className = "error"; p.id = errId;
+  p.innerHTML = `${icon("⚠")}<span>${esc(text)}</span>`;
+  el.insertAdjacentElement("afterend", p);
+  const base = (el.getAttribute("aria-describedby") || "").split(" ").filter(x => x && x !== errId);
+  el.setAttribute("aria-describedby", [errId, ...base].join(" "));
+  el.setAttribute("aria-invalid", "true");
+  el.focus();
+  announce("Erreur : " + text);
+  el.addEventListener("input", () => {
+    p.remove();
+    el.removeAttribute("aria-invalid");
+    base.length ? el.setAttribute("aria-describedby", base.join(" ")) : el.removeAttribute("aria-describedby");
+  }, { once: true });
+}
+
+/* ---------- Étiquettes d'hypothèse : ouvrent la règle et y placent le focus ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("button.hyp[data-hyp]");
+  if (!t) return;
+  e.preventDefault();
+  document.getElementById("hypBox").open = true;
+  const li = document.getElementById("hyp-" + t.dataset.hyp);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  li.focus({ preventScroll: true });
+  li.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 2000);
+});
+
+/* ---------- Navigation ---------- */
+const app = document.getElementById("app");
+let firstRender = true;
+function route(){
+  const m = location.hash.match(/^#\/commande\/(.+)$/);
+  if (m) renderDetail(decodeURIComponent(m[1]), false);
+  else { document.title = "Commandes fournisseurs en retard – Distrilog"; view.open = null; renderList(); }
+  scrollTo(0, 0);
+  /* Au changement d'écran, le focus va sur le titre : le lecteur d'écran annonce la nouvelle page */
+  if (!firstRender) app.querySelector("h1")?.focus();
+  firstRender = false;
+}
+const todayEl = document.getElementById("today");
+todayEl.textContent = fr(todayIso());
+todayEl.setAttribute("datetime", todayIso());
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
