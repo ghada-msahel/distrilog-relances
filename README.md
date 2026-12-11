@@ -106,3 +106,4 @@ Un test avec un vrai lecteur d'écran (NVDA, VoiceOver) reste à faire.
 |---|---|
 | `index.html` | Le prototype complet : HTML, CSS et JavaScript, sans framework. |
 | `README.md` | Ce document. |
+| `PROMPTS.md` | Les prompts qui permettent d'obtenir ce prototype, dans l'ordre. |
