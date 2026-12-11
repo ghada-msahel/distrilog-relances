@@ -41,10 +41,10 @@ Dans le tableau de la liste des commandes en retard, ajoute deux colonnes :
 Rends ces deux colonnes triables : un clic sur l'en-tête trie par date croissante, un deuxième clic par date décroissante, un troisième revient à l'ordre de priorité. Affiche une flèche dans l'en-tête pour indiquer le sens du tri. Ajoute aussi, juste au-dessus du tableau, un menu « Trier par » qui propose les mêmes tris et reste synchronisé avec les en-têtes, pour pouvoir trier aussi sur mobile. Le tri s'applique à l'intérieur de chaque groupe (liées à un client, pour le stock). Les commandes sans date client vont à la fin. Garde l'accessibilité : en-têtes triables utilisables au clavier, attribut aria-sort à jour, annonce vocale du tri choisi. Sur mobile, affiche ces deux dates dans la carte de chaque commande, avec leur libellé. Le tableau doit tenir dans la largeur de la page sur un écran de 1280 px. Ne change rien d'autre.
 ```
 
-## 7. La relecture et le README
+## 7. La relecture
 
 ```
-Relis tout le prototype et vérifie : (1) aucune erreur dans la console ; (2) les filtres, la recherche, les compteurs cliquables, le tri, la relance et l'alerte de date fonctionnent ; (3) les deux commandes qui ne sont pas en retard n'apparaissent pas dans la liste ; (4) aucune faute d'orthographe. Corrige ce que tu trouves, puis écris un README.md qui explique le but du prototype, les 2 écrans, les filtres, le tri et comment l'ouvrir.
+Relis tout le prototype et vérifie : (1) aucune erreur dans la console ; (2) les filtres, la recherche, les compteurs cliquables, le tri, la relance et l'alerte de date fonctionnent ; (3) les deux commandes qui ne sont pas en retard n'apparaissent pas dans la liste ; (4) aucune faute d'orthographe. Corrige ce que tu trouves.
 ```
 
 ## 8. La mise en ligne (facultatif)
